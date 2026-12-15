@@ -8,7 +8,7 @@ https://sinai-juarez.github.io/Compilador-Lenguaje-C-a-Lenguaje-Ensamblador-RISC
 En la versión 4.3 **todo el compilador es para ese procesador**: el destino RISC-V usa solo las
 instrucciones que tiene, y el VHDL (con cualquier arquitectura) es su ROM y su RAM con el programa.
 
-**Página en línea:** https://sinai-juarez.github.io/Compilador-Lenguaje-C-a-Lenguaje-Ensamblador/
+**Página en línea:** https://sinai-juarez.github.io/Compilador-Lenguaje-C-a-Lenguaje-Ensamblador-RISC-V-ARM-MIPS-/
 
 Proyecto de Arquitectura de Computadoras, Universidad Tecnológica de la Mixteca.
 
