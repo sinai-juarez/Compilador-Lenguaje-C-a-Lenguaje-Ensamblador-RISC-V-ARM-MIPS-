@@ -1,0 +1,194 @@
+{
+ "collatz.c": {
+  "resultado": 111,
+  "palabras_rom": 161,
+  "cabe_en_rom": true,
+  "ejecutadas": 57726,
+  "alu_r": 7682,
+  "alu_i": 33638,
+  "lw": 1059,
+  "sw": 837,
+  "salto": 14510
+ },
+ "prueba1.c": {
+  "resultado": 15,
+  "palabras_rom": 58,
+  "cabe_en_rom": true,
+  "ejecutadas": 58,
+  "alu_r": 2,
+  "alu_i": 17,
+  "lw": 16,
+  "sw": 15,
+  "salto": 8
+ },
+ "01_aritmetica.c": {
+  "resultado": 216,
+  "palabras_rom": 231,
+  "cabe_en_rom": true,
+  "ejecutadas": 1604,
+  "alu_r": 211,
+  "alu_i": 899,
+  "lw": 66,
+  "sw": 46,
+  "salto": 382
+ },
+ "02_comparaciones.c": {
+  "resultado": 339,
+  "palabras_rom": 152,
+  "cabe_en_rom": true,
+  "ejecutadas": 150,
+  "alu_r": 16,
+  "alu_i": 32,
+  "lw": 51,
+  "sw": 43,
+  "salto": 8
+ },
+ "03_ciclos.c": {
+  "resultado": 59,
+  "palabras_rom": 139,
+  "cabe_en_rom": true,
+  "ejecutadas": 2509,
+  "alu_r": 284,
+  "alu_i": 1300,
+  "lw": 203,
+  "sw": 149,
+  "salto": 573
+ },
+ "04_recursion.c": {
+  "resultado": 187,
+  "palabras_rom": 202,
+  "cabe_en_rom": true,
+  "ejecutadas": 6480,
+  "alu_r": 180,
+  "alu_i": 2152,
+  "lw": 1656,
+  "sw": 1380,
+  "salto": 1112
+ },
+ "05_arreglos.c": {
+  "resultado": 102,
+  "palabras_rom": 308,
+  "cabe_en_rom": true,
+  "ejecutadas": 3204,
+  "alu_r": 298,
+  "alu_i": 617,
+  "lw": 1212,
+  "sw": 785,
+  "salto": 292
+ },
+ "06_punteros.c": {
+  "resultado": 73,
+  "palabras_rom": 216,
+  "cabe_en_rom": true,
+  "ejecutadas": 537,
+  "alu_r": 51,
+  "alu_i": 220,
+  "lw": 97,
+  "sw": 79,
+  "salto": 90
+ },
+ "07_char_cadenas.c": {
+  "resultado": 188,
+  "palabras_rom": 306,
+  "cabe_en_rom": true,
+  "ejecutadas": 789,
+  "alu_r": 122,
+  "alu_i": 270,
+  "lw": 205,
+  "sw": 141,
+  "salto": 51
+ },
+ "08_matrices.c": {
+  "resultado": 60,
+  "palabras_rom": 313,
+  "cabe_en_rom": true,
+  "ejecutadas": 8202,
+  "alu_r": 507,
+  "alu_i": 3230,
+  "lw": 1173,
+  "sw": 849,
+  "salto": 2443
+ },
+ "09_globales_ambitos.c": {
+  "resultado": 228,
+  "palabras_rom": 98,
+  "cabe_en_rom": true,
+  "ejecutadas": 300,
+  "alu_r": 14,
+  "alu_i": 80,
+  "lw": 95,
+  "sw": 83,
+  "salto": 28
+ },
+ "10_cortocircuito.c": {
+  "resultado": 53,
+  "palabras_rom": 176,
+  "cabe_en_rom": true,
+  "ejecutadas": 234,
+  "alu_r": 7,
+  "alu_i": 89,
+  "lw": 45,
+  "sw": 44,
+  "salto": 49
+ },
+ "11_arreglo_grande.c": {
+  "resultado": 267,
+  "palabras_rom": 409,
+  "cabe_en_rom": true,
+  "ejecutadas": 166944,
+  "alu_r": 24672,
+  "alu_i": 75388,
+  "lw": 33081,
+  "sw": 21250,
+  "salto": 12553
+ },
+ "12_muchos_param.c": {
+  "resultado": 61,
+  "palabras_rom": 170,
+  "cabe_en_rom": true,
+  "ejecutadas": 1271,
+  "alu_r": 121,
+  "alu_i": 663,
+  "lw": 47,
+  "sw": 47,
+  "salto": 393
+ },
+ "13_ciclo_largo.c": {
+  "cabe_en_rom": false,
+  "palabras_rom": 16014,
+  "mensaje": "el programa ocupa 16014 instrucciones y la ROM del procesador tiene 1024"
+ },
+ "14_switch.c": {
+  "resultado": 126,
+  "palabras_rom": 162,
+  "cabe_en_rom": true,
+  "ejecutadas": 3936,
+  "alu_r": 453,
+  "alu_i": 2106,
+  "lw": 256,
+  "sw": 203,
+  "salto": 918
+ },
+ "15_collatz_define.c": {
+  "resultado": 127,
+  "palabras_rom": 288,
+  "cabe_en_rom": true,
+  "ejecutadas": 64232,
+  "alu_r": 8055,
+  "alu_i": 34940,
+  "lw": 3605,
+  "sw": 2619,
+  "salto": 15013
+ },
+ "16_switch_char.c": {
+  "resultado": 319,
+  "palabras_rom": 720,
+  "cabe_en_rom": true,
+  "ejecutadas": 2854,
+  "alu_r": 414,
+  "alu_i": 890,
+  "lw": 801,
+  "sw": 497,
+  "salto": 252
+ }
+}

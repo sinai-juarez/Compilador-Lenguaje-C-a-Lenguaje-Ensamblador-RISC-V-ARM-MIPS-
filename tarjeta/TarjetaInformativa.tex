@@ -1,0 +1,282 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noquoting]{babel}
+\usepackage[sfdefault]{plex-sans}     % la misma letra que usa la página web
+\usepackage[scale=0.88]{plex-mono}
+\usepackage[margin=1.5cm,top=1.1cm,bottom=1.0cm]{geometry}
+\usepackage{xcolor,graphicx,tabularx,array,enumitem,microtype,colortbl}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{alltt}
+\usepackage[most]{tcolorbox}
+
+% Colores de la página web, versión 4.2 (css/workbench.css)
+\definecolor{cafe}{HTML}{593D23}
+\definecolor{acero}{HTML}{A26B3C}
+\definecolor{titulos}{HTML}{7A4E2E}
+\definecolor{beige}{HTML}{F4F1EC}
+\definecolor{barra}{HTML}{F0EBDF}
+\definecolor{borde}{HTML}{DFD8C8}
+\definecolor{dorado}{HTML}{D9A876}
+\definecolor{texto}{HTML}{3B2A1E}
+\definecolor{texto2}{HTML}{5E4838}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.06}
+\pagestyle{empty}
+\setlist[itemize]{leftmargin=1.1em,itemsep=2pt,topsep=2pt,parsep=0pt,label={\color{acero}\small\textbullet}}
+
+% ---------------------------------------------------------------------------------------------
+% Franja superior de cada hoja
+\newcommand{\franja}[3]{%
+  \begin{minipage}[b]{0.68\linewidth}
+    {\color{cafe}\bfseries\fontsize{20}{22}\selectfont #1}\par\vspace{2pt}
+    {\color{acero}\normalsize #2}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.3\linewidth}\raggedleft
+    {\footnotesize\color{texto2}#3}
+  \end{minipage}\par\vspace{4pt}
+  {\color{borde}\rule{\linewidth}{0.8pt}}\par\vspace{0pt}}
+
+% Título de sección: barrita de color a la izquierda
+\newcommand{\seccion}[1]{%
+  \par\vspace{5pt}%
+  {\color{acero}\rule[-1.5pt]{3pt}{11pt}}\hspace{6pt}{\color{titulos}\bfseries\large #1}\par
+  \vspace{2pt}}
+
+% Captura de pantalla con marco fino y pie
+\newcommand{\captura}[3][0.315]{%
+  \begin{minipage}[t]{#1\linewidth}\centering
+    \tikz\node[inner sep=0pt,draw=borde,line width=0.6pt,rounded corners=2pt]
+      {\includegraphics[width=\dimexpr\linewidth-1.2pt\relax]{#2}};\par
+    \vspace{3pt}{\footnotesize\color{texto2}#3}
+  \end{minipage}}
+
+% Recuadro beige
+\newcommand{\nota}[1]{%
+  \begin{tikzpicture}
+    \node[fill=barra,draw=borde,rounded corners=3pt,inner xsep=8pt,inner ysep=6pt,
+          text width=\dimexpr\linewidth-16pt\relax,align=left] {#1};
+  \end{tikzpicture}}
+
+% Número de fase en círculo
+\newcommand{\num}[1]{\tikz[baseline=(n.base)]\node[circle,fill=cafe,text=white,font=\bfseries\footnotesize,
+  inner sep=0pt,minimum size=14pt](n){#1};}
+
+% Párrafo de una fase con el número colgando a la izquierda
+\newcommand{\fase}[3]{%
+  \par\noindent\begin{minipage}[t]{0.75cm}\vspace{0pt}\num{#1}\end{minipage}%
+  \begin{minipage}[t]{\dimexpr\linewidth-0.75cm\relax}\vspace{0pt}%
+    {\bfseries\color{cafe}#2.}\; #3\end{minipage}\par\vspace{3pt}}
+
+% Recuadro de código con título
+\newtcolorbox{codigo}[1]{enhanced,colback=white,colframe=borde,boxrule=0.6pt,arc=2pt,
+  colbacktitle=barra,coltitle=cafe,fonttitle=\small\bfseries,title={#1},
+  left=5pt,right=4pt,top=2pt,bottom=2pt,toptitle=2pt,bottomtitle=2pt,
+  fontupper=\ttfamily\fontsize{7.6}{8.9}\selectfont,before skip=0pt,after skip=0pt,equal height group=ejemplo}
+
+% Paso de uso: número, título y texto
+\newcommand{\uso}[3]{%
+  \begin{minipage}[t]{0.235\linewidth}\raggedright
+    \num{#1}\hspace{5pt}{\bfseries\color{cafe}#2}\par\vspace{3pt}
+    {\footnotesize #3}
+  \end{minipage}}
+
+\begin{document}
+\color{texto}
+
+% =============================================================================================
+%  HOJA 1
+% =============================================================================================
+\franja{Compilador de C a ensamblador}
+       {Para RISC-V, ARM y MIPS, con salida opcional en VHDL}
+       {Universidad Tecnológica de la Mixteca\\[2pt] Arquitectura de Computadoras\\[2pt] Diciembre de 2026}
+
+{\color{texto2}\fontsize{11}{14}\selectfont
+Este compilador toma programas escritos en una parte del lenguaje C y los convierte en ensamblador
+para RISC-V, ARM o MIPS. Si se le pide, también ensambla el resultado en código máquina y arma un
+archivo VHDL con el programa ya cargado para el procesador RISC-V con Pipelining.\par}
+
+\seccion{El recorrido de un programa}
+\vspace{2pt}
+\begin{tikzpicture}[
+    paso/.style={draw=borde,fill=beige,rounded corners=3pt,minimum width=2.62cm,minimum height=1.05cm,
+                 align=center,font=\small\bfseries,text=cafe},
+    nota/.style={font=\footnotesize,text=texto2,align=center,text width=2.6cm,anchor=north},
+    flecha/.style={-{Stealth[length=2.2mm]},thick,draw=acero}]
+  \foreach \t/\d [count=\i] in {
+      Léxico/El texto se parte en tokens,
+      Sintáctico/Los tokens forman un árbol (AST),
+      Semántico/Se revisan nombres{,} tipos y llamadas,
+      Intermedio/Instrucciones de tres direcciones,
+      Generación/Ensamblador del procesador elegido,
+      Ensamblado/Código máquina y{,} si se pide{,} VHDL} {
+    \node[paso] (p\i) at ({(\i-1)*3.03},0) {\i\\[-1pt]\t};
+    \node[nota] at ($(p\i.south)+(0,-0.12)$) {\d};
+  }
+  \node[paso,fill=cafe,draw=cafe,text=white] at (p6) {6\\[-1pt]Ensamblado};
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,5} \draw[flecha] (p\i) -- (p\j);
+\end{tikzpicture}
+
+\seccion{Así se ve en la página web}
+\captura{img/inicio.png}{La portada, desde donde se elige qué hacer}\hfill
+\captura{img/editor.png}{El editor, donde se escribe el programa}\hfill
+\captura{img/compilado.png}{Cada etapa del compilador y el ensamblador}
+
+\begin{minipage}[t]{0.53\linewidth}
+\seccion{Qué partes de C entiende}
+\begin{itemize}
+  \item Los tipos \texttt{int} (4 bytes), \texttt{char} (1 byte) y \texttt{void}; punteros de 4 bytes,
+        arreglos de varias dimensiones y variables globales o locales.
+  \item Funciones con parámetros, prototipos, recursión e inicializadores.
+  \item Operaciones aritméticas, lógicas, de comparación y de bits, asignaciones compuestas,
+        \texttt{++}, \texttt{-{}-}, el operador ternario y \texttt{sizeof}.
+  \item \texttt{if}/\texttt{else}, \texttt{while}, \texttt{do-while}, \texttt{for}, \texttt{switch},
+        \texttt{break}, \texttt{continue} y \texttt{return}.
+  \item Comentarios, números en decimal, octal o hexadecimal, caracteres, cadenas y macros
+        \texttt{\#define}, con o sin parámetros.
+  \item \texttt{printf}, \texttt{putchar} y \texttt{puts}. Lo que imprimen se guarda para
+        consultarlo después; el procesador no tiene pantalla.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\linewidth}
+\seccion{Para qué procesadores}
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{borde}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{cafe}}l X r@{}}
+\hline
+RISC-V & RV32I del procesador RISC-V con Pipelining & \texttt{.s}\\\hline
+ARM    & ARMv7-A de 32 bits   & \texttt{.s}\\\hline
+MIPS   & MIPS32, como en MARS & \texttt{.asm}\\\hline
+\end{tabularx}
+
+\vspace{4pt}
+Si no se indica otra cosa, el destino es RISC-V. Además del ensamblador, el compilador entrega
+los tokens, el árbol, el código intermedio y las advertencias; con VHDL, también el listado de
+código máquina.
+
+\vspace{4pt}
+\nota{\small Es un compilador escolar: cubre una parte de C, no el estándar completo. No maneja
+números de punto flotante ni \texttt{struct}.}
+\end{minipage}
+
+\seccion{Detalles a tener en cuenta}
+Se aceptan \texttt{signed}, \texttt{unsigned}, \texttt{short} y \texttt{long}, pero todos los enteros se
+manejan de 32 bits. Un \texttt{char} ocupa un byte y tiene signo. Los \texttt{\#define} se expanden; los
+\texttt{\#include} se ignoran, porque las funciones de salida ya vienen reconocidas, y cualquier otra
+directiva genera una advertencia.
+
+\seccion{Cómo usar la página}
+\uso{1}{Abrirla}{En \texttt{Pagina\_Web/versiones/v4.2} se ejecuta \texttt{./abrir.sh}; la página queda en
+\texttt{localhost:8002}.}\hfill
+\uso{2}{Escribir y compilar}{Se escribe el programa o se abre uno de los 18 ejemplos, se elige el procesador y
+se compila con Ctrl+Enter.}\hfill
+\uso{3}{Revisar}{Cada etapa se abre con un clic: tokens, árbol, TAC o código máquina. El ensamblador se puede
+copiar o descargar.}\hfill
+\uso{4}{Simular}{El VHDL se agrega al diseño del procesador RISC-V con Pipelining en Active-HDL, se compila
+después de su \texttt{compile.do}, se simula \texttt{cfg\_Programa\_Compilado} y se corre \texttt{run -all}.}
+
+\newpage
+% =============================================================================================
+%  HOJA 2
+% =============================================================================================
+\franja{Cómo funciona por dentro}
+       {Lo que pasa entre el código en C y el procesador}
+       {Universidad Tecnológica de la Mixteca\\[2pt] Arquitectura de Computadoras\\[2pt] Diciembre de 2026}
+
+\seccion{Las fases, una por una}
+\fase{1}{Análisis léxico}{Se lee el archivo carácter por carácter y se forman tokens, cada uno con su tipo,
+su valor, su línea y su columna. Así se separan palabras reservadas, nombres, números, cadenas y operadores.
+Los comentarios se descartan, y si aparece un carácter que no pertenece al lenguaje se avisa justo dónde está.}
+\fase{2}{Análisis sintáctico}{Un parser descendente recursivo aplica las reglas de la gramática y arma el
+árbol de sintaxis. Al agrupar las expresiones respeta la precedencia: en \texttt{a + b * 2}, la multiplicación
+queda más abajo en el árbol y se resuelve primero.}
+\fase{3}{Análisis semántico}{Se recorre el árbol relacionando cada nombre con su declaración y su tipo. Aquí se
+detecta, por ejemplo, una variable que no se declaró, un nombre repetido en el mismo bloque, una llamada con
+argumentos de más o un \texttt{break} fuera de un ciclo.}
+\fase{4}{Código intermedio}{Cada operación se descompone en instrucciones sencillas de tres direcciones, con
+temporales y etiquetas para los saltos. Como este código no depende de ningún procesador, el mismo análisis
+sirve para los tres destinos.}
+\fase{5}{Generación de código}{Cada destino tiene su propio generador. Las variables y temporales viven en el
+marco de pila de la función, y los argumentos y el valor de retorno pasan por los registros que marca cada
+arquitectura.}
+
+\begin{minipage}[t]{0.625\linewidth}
+\seccion{Del ensamblador al código máquina}
+El ensamblador integrado da dos pasadas. En la primera calcula la dirección de cada etiqueta y cuánto mide
+cada instrucción; en la segunda convierte cada una en una palabra de 32 bits. También acomoda los datos
+iniciales y puede sacar un listado con la dirección, el código máquina y la instrucción original. Si una
+línea está mal escrita, el error dice cuál es.
+
+\seccion{El archivo VHDL}
+Con la opción VHDL activada, el programa ya ensamblado en RISC-V (también si se eligió ARM o MIPS) se
+coloca en una ROM y sus datos en una RAM para el procesador RISC-V con Pipelining, junto con un banco de
+pruebas y una \texttt{configuration} que los conecta a su \texttt{Procesador.vhd} sin modificarlo.
+
+\texttt{printf}, \texttt{putchar} y \texttt{puts} no escriben en una pantalla: los valores se guardan en el
+arreglo \texttt{\_\_salida}, de 256 posiciones, y \texttt{\_\_n\_salida} lleva la cuenta. El texto del
+formato no se guarda.
+
+\seccion{Cómo se usa desde Python}
+\texttt{compilar(codigo, destino, vhdl)} recibe el código fuente, el destino (RISC-V si no se indica) y si
+se quiere el VHDL. Devuelve si la compilación salió bien, los tokens, el árbol, el código intermedio, el
+ensamblador y las advertencias con su línea. Cuando algo falla, indica la fase, la línea y la columna:
+
+\nota{\ttfamily\footnotesize\begin{tabular}{@{}l@{}}
+[Semántico] línea 6, col 12: 'doble' espera 1 argumento(s)\\
+pero recibió 2
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.345\linewidth}
+\vspace{14pt}
+\captura[1]{img/arbol.png}{El árbol sintáctico, dibujado en la página}\par\vspace{10pt}
+\captura[1]{img/vhdl.png}{El archivo VHDL, listo para copiar o descargar}
+\end{minipage}
+
+\seccion{Un ejemplo de principio a fin}
+\begin{minipage}[t]{0.255\linewidth}
+\begin{codigo}{En C}
+\begin{alltt}
+int doble(int n) \{
+  return n * 2;
+\}
+int main() \{
+  int x = 5;
+  return doble(x) + 1;
+\}  // simulado: a0 = 11
+\end{alltt}
+\end{codigo}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.255\linewidth}
+\begin{codigo}{Código intermedio (TAC)}
+\begin{alltt}
+funcion doble(n):
+  t1 = n * 2
+  return t1
+funcion main():
+  x = 5
+  t1 = call doble(x)
+  t2 = t1 + 1
+  return t2
+\end{alltt}
+\end{codigo}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.455\linewidth}
+\begin{codigo}{RISC-V y código máquina (parte de main)}
+\begin{alltt}
+# t1 = call doble(x)
+0x68  ff442503   lw    a0, -12(s0)
+0x6c  fa1ff0ef   call  doble
+0x70  fea42823   sw    a0, -16(s0)
+# t2 = t1 + 1
+0x74  ff042303   lw    t1, -16(s0)
+0x78  00130293   addi  t0, t1, 1
+0x7c  fe542623   sw    t0, -20(s0)
+\end{alltt}
+\end{codigo}
+\end{minipage}
+
+\end{document}

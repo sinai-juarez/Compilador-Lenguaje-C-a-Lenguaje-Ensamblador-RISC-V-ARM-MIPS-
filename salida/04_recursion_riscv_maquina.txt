@@ -1,0 +1,202 @@
+0x00000000  00800113  li sp, 16384
+0x00000004  00b11113  
+0x00000008  00000093  addi ra, zero, 0
+0x0000000c  1c000463  beq zero, zero, main
+0x00000010  00a02023  sw a0, 0(zero)
+0x00000014  00000063  beq zero, zero, _fin
+0x00000018  ff810113  addi sp, sp, -8
+0x0000001c  00112223  sw ra, 4(sp)
+0x00000020  00812023  sw s0, 0(sp)
+0x00000024  00810413  addi s0, sp, 8
+0x00000028  fd810113  addi sp, sp, -40
+0x0000002c  fea42a23  sw a0, -12(s0)
+0x00000030  ff442303  lw t1, -12(s0)
+0x00000034  00100393  li t2, 1
+0x00000038  0063a2b3  slt t0, t2, t1
+0x0000003c  0012c293  xori t0, t0, 1
+0x00000040  fe542823  sw t0, -16(s0)
+0x00000044  ff042283  lw t0, -16(s0)
+0x00000048  00028663  beqz t0, _L2
+0x0000004c  00100513  li a0, 1
+0x00000050  04000263  j _fin_factorial
+0x00000054  ff442303  lw t1, -12(s0)
+0x00000058  fff30293  addi t0, t1, -1
+0x0000005c  fe542623  sw t0, -20(s0)
+0x00000060  fec42503  lw a0, -20(s0)
+0x00000064  00100093  addi ra, zero, 1
+0x00000068  fa0008e3  beq zero, zero, factorial
+0x0000006c  fea42423  sw a0, -24(s0)
+0x00000070  ff442303  lw t1, -12(s0)
+0x00000074  fe842383  lw t2, -24(s0)
+0x00000078  00030513  addi a0, t1, 0
+0x0000007c  00038593  addi a1, t2, 0
+0x00000080  00200093  addi ra, zero, 2
+0x00000084  1c000863  beq zero, zero, __mul
+0x00000088  00050293  addi t0, a0, 0
+0x0000008c  fe542223  sw t0, -28(s0)
+0x00000090  fe442503  lw a0, -28(s0)
+0x00000094  ff840113  addi sp, s0, -8
+0x00000098  00412083  lw ra, 4(sp)
+0x0000009c  00012403  lw s0, 0(sp)
+0x000000a0  00810113  addi sp, sp, 8
+0x000000a4  24000263  beq zero, zero, _regreso_factorial
+0x000000a8  ff810113  addi sp, sp, -8
+0x000000ac  00112223  sw ra, 4(sp)
+0x000000b0  00812023  sw s0, 0(sp)
+0x000000b4  00810413  addi s0, sp, 8
+0x000000b8  fd810113  addi sp, sp, -40
+0x000000bc  fea42a23  sw a0, -12(s0)
+0x000000c0  ff442303  lw t1, -12(s0)
+0x000000c4  00232293  slti t0, t1, 2
+0x000000c8  fe542623  sw t0, -20(s0)
+0x000000cc  fec42283  lw t0, -20(s0)
+0x000000d0  00028863  beqz t0, _L3
+0x000000d4  ff442283  lw t0, -12(s0)
+0x000000d8  fe542823  sw t0, -16(s0)
+0x000000dc  04000a63  j _L4
+0x000000e0  ff442303  lw t1, -12(s0)
+0x000000e4  fff30293  addi t0, t1, -1
+0x000000e8  fe542423  sw t0, -24(s0)
+0x000000ec  fe842503  lw a0, -24(s0)
+0x000000f0  00300093  addi ra, zero, 3
+0x000000f4  fa000ae3  beq zero, zero, fib
+0x000000f8  fea42223  sw a0, -28(s0)
+0x000000fc  ff442303  lw t1, -12(s0)
+0x00000100  ffe30293  addi t0, t1, -2
+0x00000104  fe542023  sw t0, -32(s0)
+0x00000108  fe042503  lw a0, -32(s0)
+0x0000010c  00400093  addi ra, zero, 4
+0x00000110  f8000ce3  beq zero, zero, fib
+0x00000114  fca42e23  sw a0, -36(s0)
+0x00000118  fe442303  lw t1, -28(s0)
+0x0000011c  fdc42383  lw t2, -36(s0)
+0x00000120  007302b3  add t0, t1, t2
+0x00000124  fc542c23  sw t0, -40(s0)
+0x00000128  fd842283  lw t0, -40(s0)
+0x0000012c  fe542823  sw t0, -16(s0)
+0x00000130  ff042503  lw a0, -16(s0)
+0x00000134  ff840113  addi sp, s0, -8
+0x00000138  00412083  lw ra, 4(sp)
+0x0000013c  00012403  lw s0, 0(sp)
+0x00000140  00810113  addi sp, sp, 8
+0x00000144  1a000c63  beq zero, zero, _regreso_fib
+0x00000148  ff810113  addi sp, sp, -8
+0x0000014c  00112223  sw ra, 4(sp)
+0x00000150  00812023  sw s0, 0(sp)
+0x00000154  00810413  addi s0, sp, 8
+0x00000158  fd810113  addi sp, sp, -40
+0x0000015c  fea42a23  sw a0, -12(s0)
+0x00000160  feb42823  sw a1, -16(s0)
+0x00000164  ff042303  lw t1, -16(s0)
+0x00000168  00000393  li t2, 0
+0x0000016c  407302b3  sub t0, t1, t2
+0x00000170  005032b3  snez t0, t0
+0x00000174  fe542423  sw t0, -24(s0)
+0x00000178  fe842283  lw t0, -24(s0)
+0x0000017c  04028063  beqz t0, _L6
+0x00000180  ff042283  lw t0, -16(s0)
+0x00000184  fe542623  sw t0, -20(s0)
+0x00000188  ff442303  lw t1, -12(s0)
+0x0000018c  ff042383  lw t2, -16(s0)
+0x00000190  00030513  addi a0, t1, 0
+0x00000194  00038593  addi a1, t2, 0
+0x00000198  00500093  addi ra, zero, 5
+0x0000019c  0e000063  beq zero, zero, __divmod
+0x000001a0  00058293  addi t0, a1, 0
+0x000001a4  fe542223  sw t0, -28(s0)
+0x000001a8  fe442283  lw t0, -28(s0)
+0x000001ac  fe542823  sw t0, -16(s0)
+0x000001b0  fec42283  lw t0, -20(s0)
+0x000001b4  fe542a23  sw t0, -12(s0)
+0x000001b8  fa0006e3  j _L5
+0x000001bc  ff442503  lw a0, -12(s0)
+0x000001c0  ff840113  addi sp, s0, -8
+0x000001c4  00412083  lw ra, 4(sp)
+0x000001c8  00012403  lw s0, 0(sp)
+0x000001cc  00810113  addi sp, sp, 8
+0x000001d0  14000463  beq zero, zero, _regreso_mcd
+0x000001d4  ff810113  addi sp, sp, -8
+0x000001d8  00112223  sw ra, 4(sp)
+0x000001dc  00812023  sw s0, 0(sp)
+0x000001e0  00810413  addi s0, sp, 8
+0x000001e4  fd810113  addi sp, sp, -40
+0x000001e8  00500513  li a0, 5
+0x000001ec  00600093  addi ra, zero, 6
+0x000001f0  e20004e3  beq zero, zero, factorial
+0x000001f4  fea42a23  sw a0, -12(s0)
+0x000001f8  00a00513  li a0, 10
+0x000001fc  00700093  addi ra, zero, 7
+0x00000200  ea0004e3  beq zero, zero, fib
+0x00000204  fea42823  sw a0, -16(s0)
+0x00000208  ff442303  lw t1, -12(s0)
+0x0000020c  ff042383  lw t2, -16(s0)
+0x00000210  007302b3  add t0, t1, t2
+0x00000214  fe542623  sw t0, -20(s0)
+0x00000218  03000513  li a0, 48
+0x0000021c  02400593  li a1, 36
+0x00000220  00800093  addi ra, zero, 8
+0x00000224  f20002e3  beq zero, zero, mcd
+0x00000228  fea42423  sw a0, -24(s0)
+0x0000022c  fec42303  lw t1, -20(s0)
+0x00000230  fe842383  lw t2, -24(s0)
+0x00000234  007302b3  add t0, t1, t2
+0x00000238  fe542223  sw t0, -28(s0)
+0x0000023c  fe442503  lw a0, -28(s0)
+0x00000240  ff840113  addi sp, s0, -8
+0x00000244  00412083  lw ra, 4(sp)
+0x00000248  00012403  lw s0, 0(sp)
+0x0000024c  00810113  addi sp, sp, 8
+0x00000250  0c000663  beq zero, zero, _regreso_main
+0x00000254  00000293  addi t0, zero, 0
+0x00000258  00058e63  beq a1, zero, _mul_fin
+0x0000025c  0015ff13  andi t5, a1, 1
+0x00000260  000f0463  beq t5, zero, _mul_sig
+0x00000264  00a282b3  add t0, t0, a0
+0x00000268  00151513  slli a0, a0, 1
+0x0000026c  0015d593  srli a1, a1, 1
+0x00000270  fe0004e3  beq zero, zero, _mul_ciclo
+0x00000274  00028513  addi a0, t0, 0
+0x00000278  0a000463  beq zero, zero, _regreso___mul
+0x0000027c  00052633  slt a2, a0, zero
+0x00000280  0005a6b3  slt a3, a1, zero
+0x00000284  00060463  beq a2, zero, _dm_a
+0x00000288  40a00533  sub a0, zero, a0
+0x0000028c  00068463  beq a3, zero, _dm_b
+0x00000290  40b005b3  sub a1, zero, a1
+0x00000294  00000293  addi t0, zero, 0
+0x00000298  00000313  addi t1, zero, 0
+0x0000029c  02000393  addi t2, zero, 32
+0x000002a0  00131313  slli t1, t1, 1
+0x000002a4  01f55f13  srli t5, a0, 31
+0x000002a8  01e36333  or t1, t1, t5
+0x000002ac  00151513  slli a0, a0, 1
+0x000002b0  00129293  slli t0, t0, 1
+0x000002b4  00b36663  bltu t1, a1, _dm_sig
+0x000002b8  40b30333  sub t1, t1, a1
+0x000002bc  0012e293  ori t0, t0, 1
+0x000002c0  fff38393  addi t2, t2, -1
+0x000002c4  fc039ee3  bne t2, zero, _dm_ciclo
+0x000002c8  00c6c6b3  xor a3, a3, a2
+0x000002cc  00068463  beq a3, zero, _dm_c
+0x000002d0  405002b3  sub t0, zero, t0
+0x000002d4  00060463  beq a2, zero, _dm_r
+0x000002d8  40600333  sub t1, zero, t1
+0x000002dc  00028513  addi a0, t0, 0
+0x000002e0  00030593  addi a1, t1, 0
+0x000002e4  04000063  beq zero, zero, _regreso___divmod
+0x000002e8  00100f93  addi t6, zero, 1
+0x000002ec  d9f080e3  beq ra, t6, _ret_1
+0x000002f0  00600f93  addi t6, zero, 6
+0x000002f4  f1f080e3  beq ra, t6, _ret_6
+0x000002f8  d0000ee3  beq zero, zero, _fin
+0x000002fc  00300f93  addi t6, zero, 3
+0x00000300  dff08ce3  beq ra, t6, _ret_3
+0x00000304  00400f93  addi t6, zero, 4
+0x00000308  e1f086e3  beq ra, t6, _ret_4
+0x0000030c  00700f93  addi t6, zero, 7
+0x00000310  eff08ae3  beq ra, t6, _ret_7
+0x00000314  d00000e3  beq zero, zero, _fin
+0x00000318  f00008e3  beq zero, zero, _ret_8
+0x0000031c  ce000ae3  beq zero, zero, _ret_0
+0x00000320  d60004e3  beq zero, zero, _ret_2
+0x00000324  e6000ee3  beq zero, zero, _ret_5

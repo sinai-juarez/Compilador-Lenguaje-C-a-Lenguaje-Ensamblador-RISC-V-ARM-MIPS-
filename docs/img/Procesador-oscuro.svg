@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Procesador RISC-V con Pipelining · tema oscuro, paleta acero (generado de Procesador-animado.svg) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Procesador RISC-V con pipeline de 5 etapas: flujo de instrucciones, control, adelantamiento y detección de riesgos" font-family="'IBM Plex Sans', system-ui, sans-serif">
+  <defs>
+    <marker id="ab" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8A7553"/>
+    </marker>
+    <marker id="at" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#CFC4A8"/>
+    </marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E07A72"/>
+    </marker>
+  </defs>
+  <style>
+    .stage-sep{stroke:rgba(204,208,207,0.07);stroke-width:1;stroke-dasharray:3 4}
+    .lbl{fill:#8A7553;font:500 11px 'JetBrains Mono',ui-monospace,Menlo,monospace;letter-spacing:0.04em;text-anchor:middle;animation:stage-lbl 4s linear infinite}
+    .rail-bg{stroke:rgba(204,208,207,0.12);stroke-width:1.5}
+    .rail-act{stroke:#F7F3E6;stroke-width:2;stroke-linecap:round;opacity:0.2;animation:stage-rail 4s linear infinite}
+    .s0{animation-delay:0s}.s1{animation-delay:0.8s}.s2{animation-delay:1.6s}.s3{animation-delay:2.4s}.s4{animation-delay:3.2s}
+    @keyframes stage-lbl{0%,18%{fill:#F7F3E6}22%,100%{fill:#8A7553}}
+    @keyframes stage-rail{0%,18%{opacity:1}22%,100%{opacity:0.15}}
+
+    .bus-flow{fill:none;stroke:#8A7553;stroke-width:1.4;stroke-dasharray:4 10;stroke-opacity:0.55;animation:flow-fwd 1.4s linear infinite}
+    .ctrl-flow{fill:none;stroke:#CFC4A8;stroke-width:1.5;stroke-dasharray:4 8;stroke-opacity:0.65;animation:flow-fwd 1.3s linear infinite}
+    .fwd{fill:none;stroke:#F7F3E6;stroke-width:2;stroke-dasharray:6 6;stroke-opacity:0.85;animation:flow-fwd 0.9s linear infinite}
+    .hz-flow{fill:none;stroke:#E07A72;stroke-width:1.8;stroke-dasharray:5 6;stroke-opacity:0.85;animation:flow-fwd 1s linear infinite}
+    .unit-active-hz{fill:none;stroke:#E07A72;stroke-width:1.5;opacity:0.25;animation:unit-ping 4s ease-in-out infinite}
+    .unit-active-fw{fill:none;stroke:#F7F3E6;stroke-width:1.5;opacity:0.25;animation:unit-ping 4s ease-in-out 2s infinite}
+    @keyframes flow-fwd{to{stroke-dashoffset:-28}}
+    @keyframes unit-ping{0%,35%,100%{opacity:0.2}15%,25%{opacity:0.95}}
+
+    @media (prefers-reduced-motion: reduce){
+      .lbl,.rail-act,.bus-flow,.ctrl-flow,.fwd,.hz-flow,.unit-active-hz,.unit-active-fw{animation:none}
+      .lbl{fill:#B8AF98}.rail-act{opacity:0.45}
+      .sig-dot{display:none}
+    }
+  </style>
+
+  <rect width="800" height="600" fill="#080604"/>
+  <!-- ===== Etapas del pipeline (regla superior de 5 etapas) ===== -->
+  <line class="stage-sep" x1="178" y1="30" x2="178" y2="568"/>
+  <line class="stage-sep" x1="402" y1="30" x2="402" y2="568"/>
+  <line class="stage-sep" x1="585" y1="30" x2="585" y2="568"/>
+  <line class="stage-sep" x1="715" y1="30" x2="715" y2="568"/>
+
+  <text class="lbl s0" x="90" y="17">IF</text>
+  <text class="lbl s1" x="290" y="17">ID</text>
+  <text class="lbl s2" x="494" y="17">EX</text>
+  <text class="lbl s3" x="650" y="17">MEM</text>
+  <text class="lbl s4" x="756" y="17">WB</text>
+
+  <line class="rail-bg" x1="12" y1="25" x2="792" y2="25"/>
+  <line class="rail-act s0" x1="12" y1="25" x2="172" y2="25"/>
+  <line class="rail-act s1" x1="184" y1="25" x2="396" y2="25"/>
+  <line class="rail-act s2" x1="408" y1="25" x2="579" y2="25"/>
+  <line class="rail-act s3" x1="591" y1="25" x2="709" y2="25"/>
+  <line class="rail-act s4" x1="721" y1="25" x2="792" y2="25"/>
+
+  <!-- ===================== COMPONENTES ===================== -->
+  <g fill="#120D07" stroke="#B8AF98" stroke-width="1.25">
+    <!-- Mux del PC -->
+    <rect x="30" y="308" width="18" height="50" rx="9"/>
+    <!-- PC -->
+    <rect x="60" y="313" width="17" height="44"/>
+    <!-- Instruction memory -->
+    <rect x="100" y="282" width="57" height="106"/>
+    <!-- Sumador PC+4 -->
+    <polygon points="119,213 138,229 138,261 119,277 119,253 126,245 119,237"/>
+    <!-- IF/ID -->
+    <rect x="169" y="240" width="18" height="253"/>
+    <!-- Sumador de branch -->
+    <polygon points="303,205 322,218.5 322,245.5 303,259 303,241 310,232 303,223"/>
+    <!-- Registers -->
+    <rect x="293" y="268" width="66" height="103"/>
+    <!-- Comparador = -->
+    <ellipse cx="375" cy="318" rx="9" ry="19"/>
+    <!-- Imm Gen -->
+    <ellipse cx="276" cy="412" rx="18" ry="32"/>
+    <!-- Mux de control -->
+    <rect x="356" y="167" width="16" height="50" rx="8"/>
+    <!-- ID/EX -->
+    <rect x="394" y="147" width="17" height="346"/>
+    <!-- Muxes de forwarding -->
+    <rect x="474" y="272" width="18" height="46" rx="9"/>
+    <rect x="474" y="344" width="18" height="46" rx="9"/>
+    <!-- ALU -->
+    <polygon points="520,288 552,312 552,352 520,376 520,342 530,332 520,322"/>
+    <!-- EX/MEM -->
+    <rect x="577" y="180" width="17" height="313"/>
+    <!-- Data memory -->
+    <rect x="637" y="280" width="56" height="105"/>
+    <!-- MEM/WB -->
+    <rect x="707" y="210" width="17" height="283"/>
+    <!-- Mux de write-back -->
+    <rect x="765" y="326" width="18" height="48" rx="9"/>
+  </g>
+
+  <!-- Unidades de control y riesgos -->
+  <g fill="#120D07" stroke="#CFC4A8" stroke-width="1.25">
+    <rect x="222" y="97" width="76" height="36" rx="12"/>
+    <ellipse cx="256" cy="192" rx="18" ry="37"/>
+    <rect x="508" y="490" width="64" height="36" rx="12"/>
+    <!-- Campos de control en los registros de pipeline -->
+    <rect x="394" y="150" width="17" height="22"/>
+    <rect x="394" y="172" width="17" height="34"/>
+    <rect x="394" y="206" width="17" height="28"/>
+    <rect x="577" y="185" width="17" height="20"/>
+    <rect x="577" y="205" width="17" height="24"/>
+    <rect x="707" y="212" width="17" height="20"/>
+  </g>
+
+  <!-- ===================== BUSES DE DATOS ===================== -->
+  <g fill="none" stroke="#5C4426" stroke-width="1.25" marker-end="url(#ab)">
+    <!-- Etapa IF -->
+    <path d="M48,333 H60"/>
+    <path d="M77,335 H100"/>
+    <path d="M87,335 V228 H119"/>
+    <path d="M107,265 H119"/>
+    <path d="M155,245 V190 H20 V343 H30"/>
+    <path d="M155,245 V258 H169"/>
+    <path d="M157,335 H169"/>
+    <path d="M322,232 H328 V73 H12 V322 H30"/>
+
+    <!-- Etapa ID -->
+    <path d="M187,247 H303"/>
+    <path d="M276,380 V262 H290 V217 H303"/>
+    <path d="M208,123 H222"/>
+    <path d="M208,185 H238"/>
+    <path d="M208,412 H258"/>
+    <path d="M187,298 H293"/>
+    <path d="M187,320 H293"/>
+    <path d="M228,320 V133"/>
+    <path d="M274,185 H356"/>
+    <path d="M348,205 H356"/>
+    <path d="M384,160 H394"/>
+    <path d="M384,189 H394"/>
+    <path d="M384,220 H394"/>
+    <path d="M359,282 H394"/>
+    <path d="M359,355 H394"/>
+    <path d="M375,282 V299"/>
+    <path d="M375,355 V337"/>
+    <path d="M294,412 H394"/>
+    <path d="M187,445 H394"/>
+    <path d="M187,455 H394"/>
+    <path d="M187,465 H394"/>
+
+    <!-- Etapa EX -->
+    <path d="M411,282 H474"/>
+    <path d="M411,355 H474"/>
+    <path d="M492,295 H505 V305 H520"/>
+    <path d="M492,367 H505 V359 H520"/>
+    <path d="M552,332 H577"/>
+    <path d="M411,220 H536 V300"/>
+    <path d="M448,355 V405 H577"/>
+    <path d="M411,465 H577"/>
+    <path d="M411,445 H430 V508 H508"/>
+    <path d="M411,455 H440 V518 H508"/>
+    <path d="M411,160 H565 V195 H577"/>
+    <path d="M411,189 H555 V217 H577"/>
+
+    <!-- Forwarding hacia los muxes -->
+    <path d="M463,555 V308 H474"/>
+    <path d="M463,379 H474"/>
+    <path d="M660,390 V535 H455 V295 H474"/>
+    <path d="M455,367 H474"/>
+
+    <!-- Etapa MEM -->
+    <path d="M594,332 H637"/>
+    <path d="M612,332 V390 H707"/>
+    <path d="M594,405 H625 V370 H637"/>
+    <path d="M594,465 H707"/>
+    <path d="M594,195 H690 V222 H707"/>
+    <path d="M594,217 H665 V280"/>
+    <path d="M600,465 V505 H572"/>
+
+    <!-- Etapa WB -->
+    <path d="M693,338 H707"/>
+    <path d="M724,338 H765"/>
+    <path d="M724,390 H752 V362 H765"/>
+    <path d="M783,350 H795 V555 H233 V360 H293"/>
+    <path d="M724,465 H740 V545 H245 V345 H293"/>
+    <path d="M732,465 V518 H572"/>
+  </g>
+
+  <!-- Cables sin flecha -->
+  <g fill="none" stroke="#5C4426" stroke-width="1.25">
+    <path d="M138,245 H155"/>
+    <path d="M208,123 V412"/>
+    <path d="M372,189 H384"/>
+    <path d="M384,160 V220"/>
+  </g>
+
+  <!-- ===================== SEÑALES DE CONTROL ===================== -->
+  <g fill="none" stroke="#CFC4A8" stroke-width="1.2" marker-end="url(#at)">
+    <path d="M268,165 H300 V88 H8 V488 H169"/>
+    <path d="M222,110 H67 V313"/>
+    <path d="M178,110 V240"/>
+    <path d="M260,133 V145 H364 V167"/>
+    <path d="M420,189 V120 H298"/>
+    <path d="M724,222 H775 V326"/>
+    <path d="M775,222 V98 H335 V268"/>
+    <path d="M516,490 V400 H483 V390"/>
+    <path d="M528,490 V470 H500 V328 H483 V318"/>
+  </g>
+
+  <!-- ===================== PUNTOS DE UNIÓN ===================== -->
+  <g fill="#8A7553">
+    <circle cx="87" cy="335" r="2.2"/>
+    <circle cx="155" cy="245" r="2.2"/>
+    <circle cx="208" cy="185" r="2.2"/>
+    <circle cx="208" cy="298" r="2.2"/>
+    <circle cx="228" cy="320" r="2.2"/>
+    <circle cx="375" cy="282" r="2.2"/>
+    <circle cx="375" cy="355" r="2.2"/>
+    <circle cx="384" cy="189" r="2.2"/>
+    <circle cx="448" cy="355" r="2.2"/>
+    <circle cx="455" cy="367" r="2.2"/>
+    <circle cx="463" cy="379" r="2.2"/>
+    <circle cx="463" cy="555" r="2.2"/>
+    <circle cx="612" cy="332" r="2.2"/>
+    <circle cx="660" cy="390" r="2.2"/>
+    <circle cx="600" cy="465" r="2.2"/>
+    <circle cx="732" cy="465" r="2.2"/>
+  </g>
+  <g fill="#CFC4A8">
+    <circle cx="178" cy="110" r="2.2"/>
+    <circle cx="420" cy="189" r="2.2"/>
+    <circle cx="775" cy="222" r="2.2"/>
+  </g>
+
+  <!-- ===================== FLECHAS DE RIESGO ===================== -->
+  <g fill="none" stroke="#E07A72" stroke-width="1.25" marker-end="url(#ar)">
+    <path d="M228,100 L202,71"/>
+    <path d="M540,526 V561"/>
+  </g>
+
+  <!-- ===================== FLUJOS ANIMADOS (DATOS, CONTROL, FORWARDING, RIESGO) ===================== -->
+  <!-- Bus PC+4 y ruta de salto / lectura de instrucciones -->
+  <path class="bus-flow" d="M87,335 V228 H119 M138,245 H155 V190 H20 V343 H30"/>
+  <path class="bus-flow" d="M187,412 H258 M294,412 H394"/>
+  <path class="bus-flow" d="M187,247 H303 M322,232 H328 V73 H12 V322 H30"/>
+
+  <!-- Señales activas de Control y Forwarding/Hazard -->
+  <path class="ctrl-flow" d="M268,165 H300 V88 H8 V488 H169"/>
+  <path class="ctrl-flow" d="M724,222 H775 V326 M775,222 V98 H335 V268"/>
+  <path class="ctrl-flow" d="M516,490 V400 H483 V390 M528,490 V470 H500 V328 H483 V318"/>
+
+  <!-- Riesgos y stall (Hazard detection -> PC / Mux control / IF.Flush) -->
+  <path class="hz-flow" d="M222,110 H67 V313 M178,110 V240"/>
+  <path class="hz-flow" d="M260,133 V145 H364 V167"/>
+  <path class="hz-flow" d="M228,100 L202,71"/>
+
+  <!-- Rutas de Forwarding (EX/MEM -> ALU y MEM/WB -> ALU) -->
+  <path class="fwd" d="M552,332 H612 V390 H660 V535 H455 V295 H474"/>
+  <path class="fwd" d="M783,350 H795 V555 H463 V379 H474"/>
+
+  <!-- Resalte sutil en unidades activas -->
+  <rect class="unit-active-hz" x="220" y="95" width="80" height="40" rx="13"/>
+  <rect class="unit-active-fw" x="506" y="488" width="68" height="40" rx="13"/>
+
+  <!-- ===================== CAJAS DE CÓDIGO ===================== -->
+  <g font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="8.5" fill="#B8AF98">
+    <rect x="120" y="36" width="88" height="33" rx="4" fill="#1F150C" stroke="rgba(224,122,114,0.5)"/>
+    <text x="126" y="49">lw x3, 0(x1)</text>
+    <text x="126" y="63">add x4, x3, x2</text>
+    <rect x="500" y="562" width="88" height="33" rx="4" fill="#1F150C" stroke="rgba(238,241,240,0.45)"/>
+    <text x="506" y="575">add x3, x1, x2</text>
+    <text x="506" y="589">sub x4, x3, x5</text>
+  </g>
+
+  <!-- ===================== TEXTOS DE BLOQUES ===================== -->
+  <g fill="#EEEADC" font-weight="500" font-size="9" text-anchor="middle">
+    <text x="39" y="326">M</text><text x="39" y="335">u</text><text x="39" y="344">x</text>
+    <text x="364" y="183">M</text><text x="364" y="193">u</text><text x="364" y="203">x</text>
+    <text x="483" y="288">M</text><text x="483" y="297">u</text><text x="483" y="306">x</text>
+    <text x="483" y="360">M</text><text x="483" y="369">u</text><text x="483" y="378">x</text>
+    <text x="774" y="343">M</text><text x="774" y="352">u</text><text x="774" y="361">x</text>
+
+    <text x="68.5" y="338">PC</text>
+    <text x="128.5" y="332">Instruction</text>
+    <text x="128.5" y="343">memory</text>
+    <text x="326" y="323" font-size="11">Registers</text>
+    <text x="375" y="322" font-size="12">=</text>
+    <text x="276" y="410" font-size="10">Imm</text>
+    <text x="276" y="421" font-size="10">Gen</text>
+    <text x="542" y="335" font-size="9.5">ALU</text>
+    <text x="665" y="329">Data</text>
+    <text x="665" y="340">memory</text>
+    <text x="127" y="249" font-size="8">+</text>
+    <text x="311" y="236" font-size="8">+</text>
+  </g>
+  <g fill="#E1DCC9" font-size="9">
+    <text x="94" y="268" text-anchor="middle" font-weight="500">4</text>
+    <text x="342" y="208" text-anchor="middle">0</text>
+    <text x="181" y="236">IF/ID</text>
+    <text x="390" y="142">ID/EX</text>
+    <text x="566" y="175">EX/MEM</text>
+    <text x="697" y="205">MEM/WB</text>
+  </g>
+
+  <!-- ===================== TEXTOS DE CONTROL ===================== -->
+  <g fill="#CFC4A8" font-size="9" text-anchor="middle">
+    <g font-weight="500">
+      <text x="260" y="109">Hazard</text>
+      <text x="260" y="119">detection</text>
+      <text x="260" y="129">unit</text>
+      <text x="256" y="195" font-size="8.5">Control</text>
+      <text x="540" y="505">Forwarding</text>
+      <text x="540" y="516">unit</text>
+    </g>
+    <text x="402.5" y="164">WB</text>
+    <text x="402.5" y="192">M</text>
+    <text x="402.5" y="223">EX</text>
+    <text x="585.5" y="198">WB</text>
+    <text x="585.5" y="220">M</text>
+    <text x="715.5" y="225">WB</text>
+    <text x="44" y="86">IF.Flush</text>
+  </g>
+
+  <!-- ===================== PULSOS DE INSTRUCCIONES EN PIPELINE ===================== -->
+  <g class="sig-dot" stroke="#080604" stroke-width="1.5">
+    <!-- Ruta principal: Fetch -> Decode -> Execute -> Memory -> WriteBack -->
+    <circle r="4" fill="#F7F3E6">
+      <animateMotion dur="4s" repeatCount="indefinite" path="M48,333 H187 V298 H359 V282 H492 V305 H552 V332 H693 V338 H783 V350 H795 V555 H233 V360 H293"/>
+    </circle>
+    <circle r="4" fill="#F7F3E6">
+      <animateMotion dur="4s" begin="-2s" repeatCount="indefinite" path="M48,333 H187 V298 H359 V282 H492 V305 H552 V332 H693 V338 H783 V350 H795 V555 H233 V360 H293"/>
+    </circle>
+    <!-- Lectura rs2 + escritura a Data memory -->
+    <circle r="3.5" fill="#EEEADC">
+      <animateMotion dur="4s" begin="-0.8s" repeatCount="indefinite" path="M187,320 H293 M359,355 H474 M492,367 H505 V359 H520 M552,332 H577 M594,405 H625 V370 H637"/>
+    </circle>
+    <!-- Señal de control cruzando etapas -->
+    <circle r="3.5" fill="#CFC4A8">
+      <animateMotion dur="4s" begin="-1.2s" repeatCount="indefinite" path="M274,185 H356 M372,189 H394 M411,160 H565 V195 H594 V217 H665 V280"/>
+    </circle>
+    <!-- Adelantamiento EX/MEM -> ALU -->
+    <circle r="3.5" fill="#E07A72">
+      <animateMotion dur="2.4s" begin="-0.4s" repeatCount="indefinite" path="M552,332 H612 V390 H660 V535 H455 V295 H474"/>
+    </circle>
+  </g>
+
+  <!-- ===================== LEYENDA DE SEÑALES (esquina inferior izquierda libre) ===================== -->
+  <g transform="translate(12, 506)">
+    <rect width="194" height="78" rx="6" fill="#120D07" stroke="rgba(204,208,207,0.12)"/>
+    <g font-family="'JetBrains Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#B8AF98">
+      <line x1="12" y1="18" x2="28" y2="18" stroke="#8A7553" stroke-width="1.75"/>
+      <text x="36" y="21">Datos (32 bits)</text>
+
+      <line x1="12" y1="35" x2="28" y2="35" stroke="#CFC4A8" stroke-width="1.75"/>
+      <text x="36" y="38">Control de etapas</text>
+
+      <line x1="12" y1="52" x2="28" y2="52" stroke="#F7F3E6" stroke-width="1.75" stroke-dasharray="4 3"/>
+      <text x="36" y="55">Adelantamiento</text>
+
+      <line x1="12" y1="69" x2="28" y2="69" stroke="#E07A72" stroke-width="1.75" stroke-dasharray="4 3"/>
+      <text x="36" y="72">Riesgo / IF.Flush</text>
+    </g>
+  </g>
+</svg>
